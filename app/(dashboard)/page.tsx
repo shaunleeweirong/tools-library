@@ -1,9 +1,9 @@
 import { HeroBanner } from "@/components/hero-banner";
 import { ToolsGrid } from "@/components/tools-grid";
-import { getAllTools } from "@/lib/tools";
+import { getPopularTools } from "@/lib/tools";
 
 export default function DashboardHome() {
-  const tools = getAllTools();
+  const tools = getPopularTools();
 
   return (
     <div className="space-y-8">

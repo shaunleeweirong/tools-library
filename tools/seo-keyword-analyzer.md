@@ -11,6 +11,7 @@ technicalRequirements: Node.js 18+, 2GB RAM
 repositoryUrl: https://github.com/example/seo-keyword-analyzer
 price: 49
 lastUpdated: 2026-01-10
+popular: true
 ---
 
 # SEO Keyword Analyzer - Installation Guide

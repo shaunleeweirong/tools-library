@@ -40,6 +40,7 @@ export function getAllTools(): Tool[] {
         repositoryUrl: data.repositoryUrl || '',
         price: data.price || 50,
         lastUpdated: data.lastUpdated || '',
+        popular: data.popular || false,
       } as Tool;
     });
 
@@ -77,11 +78,19 @@ export function getToolById(id: string): Tool | null {
       repositoryUrl: data.repositoryUrl || '',
       price: data.price || 50,
       lastUpdated: data.lastUpdated || '',
+      popular: data.popular || false,
     } as Tool;
   } catch (error) {
     console.error('[tools] Error reading tool:', id, error);
     return null;
   }
+}
+
+/**
+ * Get only popular tools
+ */
+export function getPopularTools(): Tool[] {
+  return getAllTools().filter(tool => tool.popular);
 }
 
 /**

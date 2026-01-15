@@ -1,6 +1,10 @@
+"use client";
+
+import { useState } from "react";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tool } from "@/lib/types";
+import { Tool, CheckoutRequest, CheckoutResponse, ErrorResponse } from "@/lib/types";
 import { formatCurrencyCompact } from "@/lib/utils";
 
 interface PurchaseCTAProps {
@@ -8,7 +12,43 @@ interface PurchaseCTAProps {
 }
 
 export function PurchaseCTA({ tool }: PurchaseCTAProps) {
-  const priceInCents = tool.price * 100; // convert to cents for display
+  const [isLoading, setIsLoading] = useState(false);
+  const priceInCents = tool.price * 100;
+
+  async function handleCheckout() {
+    setIsLoading(true);
+
+    try {
+      const body: CheckoutRequest = {
+        toolId: tool.id,
+        amount: priceInCents,
+      };
+
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      });
+
+      if (!response.ok) {
+        const errorData: ErrorResponse = await response.json();
+        throw new Error(errorData.message || "Failed to create checkout session");
+      }
+
+      const data: CheckoutResponse = await response.json();
+      window.location.href = data.url;
+    } catch (error) {
+      console.error("[PurchaseCTA] Checkout error:", error);
+      window.alert(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+      setIsLoading(false);
+    }
+  }
 
   return (
     <Card className="mt-8">
@@ -18,15 +58,27 @@ export function PurchaseCTA({ tool }: PurchaseCTAProps) {
       <CardContent className="space-y-4">
         {/* Pricing */}
         <div className="flex items-baseline gap-2">
-          <span className="text-3xl font-bold">
+          <span className="text-2xl sm:text-3xl font-bold">
             {formatCurrencyCompact(priceInCents)}
           </span>
           <span className="text-muted-foreground">one-time payment</span>
         </div>
 
         {/* CTA Button */}
-        <Button size="lg" className="w-full">
-          Get Access
+        <Button
+          size="lg"
+          className="w-full"
+          onClick={handleCheckout}
+          disabled={isLoading}
+        >
+          {isLoading ? (
+            <>
+              <Loader2 className="size-4 animate-spin" />
+              Processing...
+            </>
+          ) : (
+            "Get Access"
+          )}
         </Button>
 
         {/* What you get */}

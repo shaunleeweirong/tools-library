@@ -21,7 +21,7 @@ export function ToolDetail({ tool }: ToolDetailProps) {
       {/* Header */}
       <header className="mb-8">
         <div className="flex items-start justify-between gap-4 mb-4">
-          <h1 className="text-3xl md:text-4xl font-bold">{tool.name}</h1>
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold">{tool.name}</h1>
           <Badge variant="secondary" className="text-sm">
             {tool.category}
           </Badge>

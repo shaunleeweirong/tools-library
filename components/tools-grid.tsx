@@ -44,7 +44,7 @@ export function ToolsGrid({
         </h2>
         {showViewAll && (
           <Link
-            href="/"
+            href="/browse"
             className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors uppercase tracking-wide"
           >
             View All
@@ -53,7 +53,7 @@ export function ToolsGrid({
       </div>
 
       {/* Tools grid with staggered animations */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
         {tools.map((tool, index) => (
           <ToolCardV2
             key={tool.id}

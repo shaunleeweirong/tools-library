@@ -11,6 +11,7 @@ export interface Tool {
   repositoryUrl: string;
   price: number; // in dollars
   lastUpdated?: string;
+  popular?: boolean;
 }
 
 // Tool with parsed content

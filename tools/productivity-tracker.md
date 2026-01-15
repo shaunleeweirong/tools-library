@@ -11,6 +11,7 @@ technicalRequirements: Node.js 18+, 1GB RAM
 repositoryUrl: https://github.com/example/productivity-tracker
 price: 39
 lastUpdated: 2026-01-08
+popular: true
 ---
 
 # Productivity Tracker - Installation Guide

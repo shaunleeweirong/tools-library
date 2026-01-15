@@ -85,7 +85,7 @@ export function ToolCardV2({ tool, index = 0, className }: ToolCardV2Props) {
         {/* Image area with gradient background */}
         <div className="relative h-44" style={{ background: gradientStyle }}>
           {/* Action buttons */}
-          <div className="absolute top-3 right-3 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+          <div className="absolute top-3 right-3 flex gap-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity z-10">
             <Button
               variant="secondary"
               size="icon"

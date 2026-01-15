@@ -22,7 +22,7 @@ export function TopHeader() {
       <Separator orientation="vertical" className="h-6" />
 
       {/* Center: Search */}
-      <div className="flex-1 max-w-md">
+      <div className="flex-1 w-full sm:max-w-md">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input

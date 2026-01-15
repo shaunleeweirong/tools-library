@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 export function HeroBanner() {
   return (
     <div
-      className="relative overflow-hidden rounded-3xl animate-gradient mb-8"
+      className="relative overflow-hidden rounded-3xl animate-gradient mb-6 md:mb-8"
       style={{ background: 'var(--gradient-hero)' }}
     >
       {/* Animated background shapes - ambient only */}
@@ -59,7 +59,7 @@ export function HeroBanner() {
       </div>
 
       {/* Content */}
-      <div className="relative flex flex-col md:flex-row items-center justify-between p-8 md:p-12 gap-8">
+      <div className="relative flex flex-col md:flex-row items-center justify-between p-6 sm:p-8 md:p-12 gap-8">
         {/* Left: Geometric shape decoration */}
         <div className="hidden lg:flex items-center justify-center w-48">
           <div className="relative">
@@ -74,7 +74,7 @@ export function HeroBanner() {
 
         {/* Center: Main content */}
         <div className="flex-1 text-center max-w-xl mx-auto">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 tracking-tight">
             Professional Tools.
             <br />
             <span className="text-white/90">One-Time Price.</span>

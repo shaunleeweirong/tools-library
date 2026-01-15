@@ -27,7 +27,7 @@ const navItems = [
   },
   {
     title: "Browse Tools",
-    url: "/",
+    url: "/browse",
     icon: Grid3X3,
   },
   {

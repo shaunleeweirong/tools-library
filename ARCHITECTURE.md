@@ -163,12 +163,56 @@ Handles Stripe webhook events. Processes `checkout.session.completed` to:
 
 ## Environment Variables
 
-See `.env.example` for required variables.
+Copy `.env.example` to `.env.local` and configure:
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `STRIPE_SECRET_KEY` | Yes | Stripe secret key (sk_test_... or sk_live_...) |
+| `STRIPE_WEBHOOK_SECRET` | Yes | Webhook signing secret (whsec_...) |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | No | Client-side Stripe key (future use) |
+| `NEXT_PUBLIC_SUPABASE_URL` | Yes | Supabase project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | Yes | Supabase service role key (server-side) |
+| `RESEND_API_KEY` | Yes | Resend API key for emails |
+| `NEXT_PUBLIC_APP_URL` | Yes | Your app URL (for redirects) |
 
 ## Deployment
 
+### 1. Supabase Setup
+
+Create a project at [supabase.com](https://supabase.com) and run this SQL:
+
+```sql
+CREATE TABLE transactions (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  stripe_session_id TEXT UNIQUE NOT NULL,
+  email TEXT NOT NULL,
+  name TEXT,
+  amount INTEGER NOT NULL,
+  tool_id TEXT NOT NULL,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+CREATE INDEX idx_transactions_email ON transactions(email);
+CREATE INDEX idx_transactions_tool_id ON transactions(tool_id);
+```
+
+### 2. Stripe Setup
+
+1. Create account at [stripe.com](https://stripe.com)
+2. Get API keys from Dashboard → Developers → API keys
+3. Configure webhook:
+   - URL: `https://yourdomain.com/api/stripe/webhook`
+   - Events: `checkout.session.completed`
+
+### 3. Resend Setup
+
+1. Create account at [resend.com](https://resend.com)
+2. Get API key from dashboard
+3. Optionally verify your domain for custom sender
+
+### 4. Deploy to Vercel
+
 1. Push to GitHub
-2. Connect to Vercel
-3. Add environment variables in Vercel dashboard
-4. Configure Stripe webhook URL: `https://yourdomain.com/api/stripe/webhook`
-5. Deploy
+2. Import project in Vercel
+3. Add all environment variables
+4. Deploy
