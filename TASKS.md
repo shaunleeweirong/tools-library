@@ -1,7 +1,7 @@
 # Digitalee - Implementation Tasks
 
 ## Overview
-Build the MVP for Digitalee - a professional tools marketplace offering affordable tools with one-time payments. 100% of profits support cancer research.
+Build the MVP for Digitalee - a professional tools marketplace offering affordable digital tools with one-time payments. No subscriptions - pay once and own forever.
 
 **Current Phase**: Phase 1 - MVP Development
 
@@ -131,7 +131,7 @@ Build the MVP for Digitalee - a professional tools marketplace offering affordab
 - [x] 11.2 Display tool price
 - [x] 11.3 Add "Get Access" button
 - [x] 11.4 Add "Already purchased?" sign-in notice
-- [x] 11.5 Add subtle note: "100% of profits support cancer research"
+- [x] 11.5 Add value proposition note
 - [x] 11.6 List what's included (instructions, source code, updates)
 
 ---

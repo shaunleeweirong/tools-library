@@ -79,7 +79,7 @@ export function ToolAccessEmail({
           </Text>
 
           <Text style={footer}>
-            100% of profits support cancer research.
+            Thank you for choosing Digitalee.
           </Text>
         </Container>
       </Body>
