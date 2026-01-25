@@ -1,17 +1,20 @@
 "use client";
 
-import { Search, Bell, Moon, Sun } from "lucide-react";
+import { Search, Moon, Sun } from "lucide-react";
+// DISABLED: Kept for future use
+// import { Bell } from "lucide-react";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+// DISABLED: Kept for future use
+// import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+// import {
+//   DropdownMenu,
+//   DropdownMenuContent,
+//   DropdownMenuItem,
+//   DropdownMenuSeparator,
+//   DropdownMenuTrigger,
+// } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
 
 export function TopHeader() {
@@ -41,7 +44,7 @@ export function TopHeader() {
           <span className="sr-only">Toggle theme</span>
         </Button>
 
-        {/* Notifications */}
+        {/* DISABLED: Notifications - Kept for future use
         <Button variant="ghost" size="icon" className="size-9 relative">
           <Bell className="size-4" />
           <span className="absolute -top-0.5 -right-0.5 size-4 rounded-full bg-primary text-[10px] font-medium text-primary-foreground flex items-center justify-center">
@@ -49,8 +52,9 @@ export function TopHeader() {
           </span>
           <span className="sr-only">Notifications</span>
         </Button>
+        */}
 
-        {/* User menu */}
+        {/* DISABLED: User menu - Kept for future use
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="size-9 rounded-full">
@@ -70,6 +74,7 @@ export function TopHeader() {
             <DropdownMenuItem>Sign in</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
+        */}
       </div>
     </header>
   );

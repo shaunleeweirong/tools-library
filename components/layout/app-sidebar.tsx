@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Grid3X3, ShoppingBag, ArrowRight } from "lucide-react";
+import { Home, Grid3X3 } from "lucide-react";
+// DISABLED: Kept for future use
+// import { ShoppingBag, ArrowRight } from "lucide-react";
 
 import {
   Sidebar,
@@ -16,8 +18,9 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+// DISABLED: Kept for future use
+// import { Button } from "@/components/ui/button";
+// import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const navItems = [
   {
@@ -30,11 +33,12 @@ const navItems = [
     url: "/browse",
     icon: Grid3X3,
   },
-  {
-    title: "My Purchases",
-    url: "/purchases",
-    icon: ShoppingBag,
-  },
+  // DISABLED: Kept for future use
+  // {
+  //   title: "My Purchases",
+  //   url: "/purchases",
+  //   icon: ShoppingBag,
+  // },
 ];
 
 export function AppSidebar() {
@@ -80,7 +84,7 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter className="p-4">
-        {/* Upgrade CTA */}
+        {/* DISABLED: Upgrade CTA - Kept for future use
         <div className="rounded-lg bg-primary/10 p-4 group-data-[collapsible=icon]:hidden">
           <p className="mb-1 text-sm font-medium">Upgrade to Pro</p>
           <p className="mb-3 text-xs text-muted-foreground">
@@ -90,8 +94,9 @@ export function AppSidebar() {
             Upgrade <ArrowRight className="size-3" />
           </Button>
         </div>
+        */}
 
-        {/* User Profile */}
+        {/* DISABLED: User Profile - Kept for future use
         <div className="mt-4 flex items-center gap-3 group-data-[collapsible=icon]:justify-center">
           <Avatar className="size-8">
             <AvatarImage src="" alt="User" />
@@ -104,6 +109,7 @@ export function AppSidebar() {
             <p className="text-xs text-muted-foreground">Sign in</p>
           </div>
         </div>
+        */}
       </SidebarFooter>
 
       <SidebarRail />
