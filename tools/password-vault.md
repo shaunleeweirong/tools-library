@@ -10,6 +10,8 @@ screenshots:
 technicalRequirements: Node.js 18+, 1GB RAM
 repositoryUrl: https://github.com/example/password-vault
 price: 24
+pricingType: one_time
+externalUrl: https://password-vault.digitalee.io
 lastUpdated: 2026-01-07
 popular: false
 ---

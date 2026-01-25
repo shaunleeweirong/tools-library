@@ -10,6 +10,8 @@ screenshots:
 technicalRequirements: Node.js 18+, 2GB RAM
 repositoryUrl: https://github.com/example/landing-page-builder
 price: 79
+pricingType: one_time
+externalUrl: https://landing-builder.digitalee.io
 lastUpdated: 2026-01-11
 popular: false
 ---

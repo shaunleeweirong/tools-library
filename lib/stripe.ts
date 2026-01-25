@@ -1,3 +1,7 @@
+// DISABLED: Kept for future use - payments now handled on external tool websites
+// To re-enable: uncomment the code below and configure STRIPE_SECRET_KEY
+
+/*
 import Stripe from "stripe";
 
 // Server-side Stripe client (lazy initialization)
@@ -14,4 +18,12 @@ export function getStripe(): Stripe {
     });
   }
   return stripeInstance;
+}
+*/
+
+// Placeholder export to prevent import errors
+export function getStripe(): never {
+  throw new Error(
+    "[stripe] Stripe payments are disabled. Purchases are handled on external tool websites."
+  );
 }

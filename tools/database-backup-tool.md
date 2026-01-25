@@ -10,6 +10,8 @@ screenshots:
 technicalRequirements: Node.js 18+, 1GB RAM
 repositoryUrl: https://github.com/example/database-backup-tool
 price: 34
+pricingType: one_time
+externalUrl: https://db-backup.digitalee.io
 lastUpdated: 2026-01-08
 popular: false
 ---

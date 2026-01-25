@@ -10,6 +10,8 @@ screenshots:
 technicalRequirements: Node.js 18+, 1GB RAM
 repositoryUrl: https://github.com/example/content-calendar
 price: 29
+pricingType: one_time
+externalUrl: https://content-calendar.digitalee.io
 lastUpdated: 2026-01-07
 popular: false
 ---

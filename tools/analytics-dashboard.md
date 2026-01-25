@@ -10,6 +10,8 @@ screenshots:
 technicalRequirements: Node.js 18+, 4GB RAM, PostgreSQL
 repositoryUrl: https://github.com/example/analytics-dashboard
 price: 69
+pricingType: one_time
+externalUrl: https://analytics-dashboard.digitalee.io
 lastUpdated: 2026-01-13
 popular: true
 ---

@@ -115,8 +115,10 @@ export function ToolCardV2({ tool, index = 0, className }: ToolCardV2Props) {
           </Badge>
 
           {/* Price badge */}
-          <div className="absolute bottom-3 right-3 bg-[var(--accent-gold)] text-foreground font-bold text-sm px-3 py-1 rounded-full shadow-sm">
-            {formatCurrencyCompact(priceInCents)}
+          <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
+            <div className="bg-[var(--accent-gold)] text-foreground font-bold text-sm px-3 py-1 rounded-full shadow-sm">
+              {formatCurrencyCompact(priceInCents)}
+            </div>
           </div>
         </div>
 

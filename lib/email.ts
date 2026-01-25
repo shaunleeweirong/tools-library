@@ -1,3 +1,7 @@
+// DISABLED: Kept for future use - emails now handled on external tool websites
+// To re-enable: uncomment the code below and configure RESEND_API_KEY
+
+/*
 import { Resend } from "resend";
 import { getToolById } from "@/lib/tools";
 import { ToolAccessEmail } from "@/emails/tool-access";
@@ -56,4 +60,18 @@ export async function sendToolAccessEmail(params: SendEmailParams) {
     console.error("[email] Error sending email:", error);
     return { success: false, error: "Failed to send email" };
   }
+}
+*/
+
+// Placeholder exports to prevent import errors
+interface SendEmailParams {
+  email: string;
+  name: string;
+  amount: number;
+  toolId: string;
+}
+
+export async function sendToolAccessEmail(_params: SendEmailParams) {
+  console.log("[email] Email sending is disabled. Purchases handled on external tool websites.");
+  return { success: false, error: "Email sending is disabled" };
 }

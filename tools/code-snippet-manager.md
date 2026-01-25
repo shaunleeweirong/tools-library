@@ -10,6 +10,8 @@ screenshots:
 technicalRequirements: Node.js 18+, 512MB RAM
 repositoryUrl: https://github.com/example/code-snippet-manager
 price: 19
+pricingType: one_time
+externalUrl: https://snippet-manager.digitalee.io
 lastUpdated: 2026-01-09
 popular: true
 ---

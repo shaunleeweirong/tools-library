@@ -10,6 +10,8 @@ screenshots:
 technicalRequirements: Node.js 18+, 4GB RAM, Elasticsearch (optional)
 repositoryUrl: https://github.com/example/log-analyzer
 price: 39
+pricingType: one_time
+externalUrl: https://log-analyzer.digitalee.io
 lastUpdated: 2026-01-10
 popular: false
 ---

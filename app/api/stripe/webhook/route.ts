@@ -1,3 +1,19 @@
+// DISABLED: Kept for future use - payments now handled on external tool websites
+// To re-enable: uncomment the code below and configure Stripe webhook secret
+
+import { NextResponse } from "next/server";
+
+export async function POST() {
+  return NextResponse.json(
+    {
+      error: "webhook_disabled",
+      message: "Stripe webhooks are disabled. Payments are handled externally.",
+    },
+    { status: 410 } // Gone
+  );
+}
+
+/*
 import { NextRequest, NextResponse } from "next/server";
 import { getStripe } from "@/lib/stripe";
 import { sendToolAccessEmail } from "@/lib/email";
@@ -74,3 +90,4 @@ export async function POST(request: NextRequest) {
 
   return NextResponse.json({ received: true }, { status: 200 });
 }
+*/

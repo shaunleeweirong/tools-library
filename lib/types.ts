@@ -9,7 +9,9 @@ export interface Tool {
   screenshots?: string[];
   technicalRequirements?: string;
   repositoryUrl: string;
-  price: number; // in dollars
+  price: number; // in dollars (display only - purchases on external site)
+  pricingType: 'one_time' | 'subscription'; // informational display
+  externalUrl: string; // external site for purchase
   lastUpdated?: string;
   popular?: boolean;
 }

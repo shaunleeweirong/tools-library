@@ -10,6 +10,8 @@ screenshots:
 technicalRequirements: Node.js 18+, 1GB RAM
 repositoryUrl: https://github.com/example/invoice-generator
 price: 29
+pricingType: one_time
+externalUrl: https://invoice-generator.digitalee.io
 lastUpdated: 2026-01-11
 popular: true
 ---

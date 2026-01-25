@@ -10,6 +10,8 @@ screenshots:
 technicalRequirements: Node.js 18+, 512MB RAM
 repositoryUrl: https://github.com/example/markdown-editor
 price: 15
+pricingType: one_time
+externalUrl: https://markdown-editor.digitalee.io
 lastUpdated: 2026-01-05
 popular: false
 ---

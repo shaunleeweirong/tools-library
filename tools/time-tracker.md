@@ -10,6 +10,8 @@ screenshots:
 technicalRequirements: Node.js 18+, 512MB RAM
 repositoryUrl: https://github.com/example/time-tracker
 price: 19
+pricingType: one_time
+externalUrl: https://time-tracker.digitalee.io
 lastUpdated: 2026-01-06
 popular: false
 ---

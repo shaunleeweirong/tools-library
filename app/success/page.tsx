@@ -1,3 +1,16 @@
+// DISABLED: Kept for future use - purchases now handled on external tool websites
+// This page now redirects to the homepage
+
+import { redirect } from "next/navigation";
+
+export default function SuccessPage() {
+  // Redirect to homepage since purchases are handled externally
+  redirect("/");
+}
+
+/*
+// Original success page - kept for reference if payments are re-enabled
+
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { CheckCircle } from "lucide-react";
@@ -34,7 +47,6 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
     return (
       <main className="min-h-screen bg-background flex items-center justify-center p-4">
         <div className="max-w-2xl w-full space-y-6">
-          {/* Success Header */}
           <div className="text-center space-y-2">
             <CheckCircle className="size-16 text-green-500 mx-auto" />
             <h1 className="text-3xl font-bold">Thank you for your purchase!</h1>
@@ -43,7 +55,6 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
             </p>
           </div>
 
-          {/* Purchase Summary */}
           <Card>
             <CardHeader>
               <CardTitle>Order Summary</CardTitle>
@@ -60,7 +71,6 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
             </CardContent>
           </Card>
 
-          {/* Installation Instructions */}
           {toolWithContent?.content && (
             <Card>
               <CardHeader>
@@ -75,7 +85,6 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
             </Card>
           )}
 
-          {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild>
               <Link href="/signup">Create Account</Link>
@@ -85,7 +94,6 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
             </Button>
           </div>
 
-          {/* Support note */}
           <p className="text-center text-sm text-muted-foreground">
             Questions? Contact us at support@digitalee.com
           </p>
@@ -97,3 +105,4 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
     notFound();
   }
 }
+*/

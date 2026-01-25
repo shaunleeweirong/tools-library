@@ -10,6 +10,8 @@ screenshots:
 technicalRequirements: Node.js 18+, 1GB RAM
 repositoryUrl: https://github.com/example/email-template-builder
 price: 39
+pricingType: one_time
+externalUrl: https://email-builder.digitalee.io
 lastUpdated: 2026-01-10
 popular: true
 ---

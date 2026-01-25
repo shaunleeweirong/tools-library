@@ -10,6 +10,8 @@ screenshots:
 technicalRequirements: Node.js 18+, 1GB RAM
 repositoryUrl: https://github.com/example/productivity-tracker
 price: 39
+pricingType: one_time
+externalUrl: https://productivity-tracker.digitalee.io
 lastUpdated: 2026-01-08
 popular: true
 ---

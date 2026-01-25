@@ -10,6 +10,8 @@ screenshots:
 technicalRequirements: Node.js 18+, 1GB RAM
 repositoryUrl: https://github.com/example/form-builder
 price: 29
+pricingType: one_time
+externalUrl: https://form-builder.digitalee.io
 lastUpdated: 2026-01-06
 popular: false
 ---

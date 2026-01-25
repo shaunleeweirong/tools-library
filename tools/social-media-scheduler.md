@@ -10,6 +10,8 @@ screenshots:
 technicalRequirements: Node.js 18+, 2GB RAM
 repositoryUrl: https://github.com/example/social-media-scheduler
 price: 59
+pricingType: one_time
+externalUrl: https://social-scheduler.digitalee.io
 lastUpdated: 2026-01-12
 popular: true
 ---

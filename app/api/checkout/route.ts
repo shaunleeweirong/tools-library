@@ -1,3 +1,19 @@
+// DISABLED: Kept for future use - payments now handled on external tool websites
+// To re-enable: uncomment the code below and configure Stripe
+
+import { NextResponse } from "next/server";
+
+export async function POST() {
+  return NextResponse.json(
+    {
+      error: "checkout_disabled",
+      message: "Checkout is disabled. Please visit the tool's website to purchase.",
+    },
+    { status: 410 } // Gone
+  );
+}
+
+/*
 import { NextRequest, NextResponse } from "next/server";
 import { getStripe } from "@/lib/stripe";
 import { getToolById } from "@/lib/tools";
@@ -63,3 +79,4 @@ export async function POST(request: NextRequest) {
     );
   }
 }
+*/

@@ -39,6 +39,8 @@ export function getAllTools(): Tool[] {
         technicalRequirements: data.technicalRequirements || '',
         repositoryUrl: data.repositoryUrl || '',
         price: data.price || 50,
+        pricingType: data.pricingType || 'one_time',
+        externalUrl: data.externalUrl || '',
         lastUpdated: data.lastUpdated || '',
         popular: data.popular || false,
       } as Tool;
@@ -77,6 +79,8 @@ export function getToolById(id: string): Tool | null {
       technicalRequirements: data.technicalRequirements || '',
       repositoryUrl: data.repositoryUrl || '',
       price: data.price || 50,
+      pricingType: data.pricingType || 'one_time',
+      externalUrl: data.externalUrl || '',
       lastUpdated: data.lastUpdated || '',
       popular: data.popular || false,
     } as Tool;
@@ -125,7 +129,10 @@ export async function getToolContent(id: string): Promise<ToolWithContent | null
       technicalRequirements: data.technicalRequirements || '',
       repositoryUrl: data.repositoryUrl || '',
       price: data.price || 50,
+      pricingType: data.pricingType || 'one_time',
+      externalUrl: data.externalUrl || '',
       lastUpdated: data.lastUpdated || '',
+      popular: data.popular || false,
       content: contentHtml,
     } as ToolWithContent;
   } catch (error) {

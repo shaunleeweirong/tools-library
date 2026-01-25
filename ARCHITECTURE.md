@@ -2,7 +2,7 @@
 
 ## Overview
 
-Digitalee - A professional tools marketplace offering affordable, professional-grade tools with one-time payments. 100% of profits support cancer research.
+Digitalee - A portfolio/directory site showcasing professional-grade digital tools. Each tool links to its external website for purchase. This is a showcase site - no payments or user accounts are handled directly.
 
 ## Tech Stack
 
@@ -10,11 +10,13 @@ Digitalee - A professional tools marketplace offering affordable, professional-g
 |-------|------------|
 | Framework | Next.js 14+ (App Router) |
 | UI Components | shadcn/ui + TailwindCSS |
-| Database | Supabase (PostgreSQL) |
-| Authentication | Supabase Auth |
-| Email | Resend + React Email |
-| Payments | Stripe Checkout + Webhooks |
 | Hosting | Vercel |
+
+**Disabled (kept for future use):**
+- Database: Supabase (PostgreSQL)
+- Authentication: Supabase Auth
+- Email: Resend + React Email
+- Payments: Stripe Checkout + Webhooks
 
 ## Directory Structure
 
@@ -24,10 +26,10 @@ Digitalee - A professional tools marketplace offering affordable, professional-g
     layout.tsx          # 2-column dashboard layout (sidebar + content)
     page.tsx            # Dashboard home page
     /tools/[id]         # Dynamic tool detail pages
-  /api                  # API routes
-    /checkout           # Stripe checkout session creation
-    /stripe/webhook     # Stripe webhook handler
-  /success              # Post-purchase success page
+  /api                  # API routes (disabled)
+    /checkout           # [DISABLED] Stripe checkout
+    /stripe/webhook     # [DISABLED] Stripe webhook
+  /success              # Redirects to home (payments external)
   layout.tsx            # Root layout (fonts, providers)
   globals.css           # Global styles, CSS variables, animations
 
@@ -42,17 +44,17 @@ Digitalee - A professional tools marketplace offering affordable, professional-g
   tool-card-v2.tsx      # Enhanced tool cards with gradients
   tools-grid.tsx        # Tool cards grid with stagger animation
   tool-detail.tsx       # Tool detail content
-  purchase-cta.tsx      # Purchase call-to-action
+  purchase-cta.tsx      # "Visit Tool" external link CTA
 
 /lib                    # Utilities and clients
   types.ts              # TypeScript interfaces
   utils.ts              # Helper functions
   config.ts             # Site configuration loader
   tools.ts              # Tool content parser
-  stripe.ts             # Stripe client
-  supabase.ts           # Supabase client
-  email.ts              # Resend email client
-  db.ts                 # Database operations
+  stripe.ts             # [DISABLED] Stripe client
+  supabase.ts           # [DISABLED] Supabase client
+  email.ts              # [DISABLED] Resend email client
+  db.ts                 # [DISABLED] Database operations
 
 /tools                  # Markdown tool content files
   *.md                  # Tool files with YAML frontmatter
@@ -60,12 +62,55 @@ Digitalee - A professional tools marketplace offering affordable, professional-g
 /config                 # Configuration files
   site.json             # Site settings
 
-/emails                 # React Email templates
+/emails                 # [DISABLED] React Email templates
   tool-access.tsx       # Post-purchase email template
 
 /public
   /images               # Static images
 ```
+
+## Tool Frontmatter Schema
+
+Each tool is defined as a Markdown file in `/tools` with this frontmatter:
+
+```yaml
+---
+name: SEO Keyword Analyzer
+shortDescription: Advanced keyword research tool
+fullDescription: A powerful SEO tool...
+category: SEO
+thumbnailImage: /images/tools/seo-thumb.png
+screenshots:
+  - /images/tools/seo-1.png
+technicalRequirements: Node.js 18+, 2GB RAM
+repositoryUrl: https://github.com/example/seo-analyzer
+price: 49                                    # Display only
+pricingType: one_time                        # one_time | subscription
+externalUrl: https://seo-analyzer.digitalee.io  # External purchase site
+lastUpdated: 2026-01-10
+popular: true
+---
+
+# Installation instructions in Markdown...
+```
+
+### Field Reference
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| `name` | Yes | Tool display name |
+| `shortDescription` | Yes | Brief tagline (shown on cards) |
+| `fullDescription` | No | Longer description (detail page) |
+| `category` | Yes | Tool category for filtering |
+| `thumbnailImage` | Yes | Card thumbnail path |
+| `screenshots` | No | Gallery images array |
+| `technicalRequirements` | No | System requirements |
+| `repositoryUrl` | Yes | GitHub repo URL |
+| `price` | Yes | Price in dollars (display only) |
+| `pricingType` | Yes | `one_time` or `subscription` |
+| `externalUrl` | Yes | External tool website for purchase |
+| `lastUpdated` | No | Last update date |
+| `popular` | No | Show in "Popular" section |
 
 ## Design System
 
@@ -89,77 +134,12 @@ Digitalee - A professional tools marketplace offering affordable, professional-g
 - `gradient-shift`: Hero background animation
 - Stagger delays: `.stagger-1` through `.stagger-6`
 
-## Data Flow
+## User Flow
 
-### Purchase Flow
 1. User browses tools on homepage
 2. User clicks tool → views detail page
-3. User clicks "Get Access" → proceeds to checkout
-4. User completes payment → redirected to Stripe Checkout
-5. Stripe processes payment
-6. Webhook receives `checkout.session.completed`
-7. System stores transaction in Supabase
-8. System sends email via Resend with installation instructions
-9. User redirected to success page
-
-### Content Management
-- Tools defined as Markdown files in `/tools` directory
-- YAML frontmatter contains metadata (name, description, category, etc.)
-- Markdown body contains installation instructions
-- No code changes needed to add new tools
-
-## Database Schema
-
-### transactions
-| Column | Type | Description |
-|--------|------|-------------|
-| id | uuid | Primary key |
-| stripe_session_id | text | Stripe checkout session ID |
-| email | text | Customer email |
-| name | text | Customer name |
-| amount | integer | Purchase amount in cents |
-| tool_id | text | Tool identifier |
-| created_at | timestamp | Transaction timestamp |
-
-### users (Phase 3)
-| Column | Type | Description |
-|--------|------|-------------|
-| id | uuid | Primary key (Supabase Auth) |
-| email | text | User email |
-| created_at | timestamp | Account creation |
-
-### tool_access (Phase 3)
-| Column | Type | Description |
-|--------|------|-------------|
-| id | uuid | Primary key |
-| user_id | uuid | Foreign key to users |
-| tool_id | text | Tool identifier |
-| access_date | timestamp | When access was granted |
-
-## API Endpoints
-
-### POST /api/checkout
-Creates Stripe Checkout session for donation.
-
-**Request:**
-```json
-{
-  "toolId": "seo-keyword-analyzer",
-  "amount": 5000
-}
-```
-
-**Response:**
-```json
-{
-  "url": "https://checkout.stripe.com/..."
-}
-```
-
-### POST /api/stripe/webhook
-Handles Stripe webhook events. Processes `checkout.session.completed` to:
-- Store transaction in database
-- Send confirmation email
+3. User clicks "Visit Tool" → opens external website in new tab
+4. User completes purchase on external tool website
 
 ## Environment Variables
 
@@ -167,52 +147,48 @@ Copy `.env.example` to `.env.local` and configure:
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `STRIPE_SECRET_KEY` | Yes | Stripe secret key (sk_test_... or sk_live_...) |
-| `STRIPE_WEBHOOK_SECRET` | Yes | Webhook signing secret (whsec_...) |
-| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | No | Client-side Stripe key (future use) |
-| `NEXT_PUBLIC_SUPABASE_URL` | Yes | Supabase project URL |
-| `SUPABASE_SERVICE_ROLE_KEY` | Yes | Supabase service role key (server-side) |
-| `RESEND_API_KEY` | Yes | Resend API key for emails |
-| `NEXT_PUBLIC_APP_URL` | Yes | Your app URL (for redirects) |
+| `NEXT_PUBLIC_APP_URL` | Yes | Your app URL |
+
+**Optional (for future re-enabling of payments):**
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `STRIPE_SECRET_KEY` | No | Stripe secret key |
+| `STRIPE_WEBHOOK_SECRET` | No | Webhook signing secret |
+| `NEXT_PUBLIC_SUPABASE_URL` | No | Supabase project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | No | Supabase service role key |
+| `RESEND_API_KEY` | No | Resend API key for emails |
 
 ## Deployment
 
-### 1. Supabase Setup
-
-Create a project at [supabase.com](https://supabase.com) and run this SQL:
-
-```sql
-CREATE TABLE transactions (
-  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
-  stripe_session_id TEXT UNIQUE NOT NULL,
-  email TEXT NOT NULL,
-  name TEXT,
-  amount INTEGER NOT NULL,
-  tool_id TEXT NOT NULL,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-);
-
-CREATE INDEX idx_transactions_email ON transactions(email);
-CREATE INDEX idx_transactions_tool_id ON transactions(tool_id);
-```
-
-### 2. Stripe Setup
-
-1. Create account at [stripe.com](https://stripe.com)
-2. Get API keys from Dashboard → Developers → API keys
-3. Configure webhook:
-   - URL: `https://yourdomain.com/api/stripe/webhook`
-   - Events: `checkout.session.completed`
-
-### 3. Resend Setup
-
-1. Create account at [resend.com](https://resend.com)
-2. Get API key from dashboard
-3. Optionally verify your domain for custom sender
-
-### 4. Deploy to Vercel
+### Deploy to Vercel
 
 1. Push to GitHub
 2. Import project in Vercel
-3. Add all environment variables
+3. Add `NEXT_PUBLIC_APP_URL` environment variable
 4. Deploy
+
+No additional setup required since payments are handled externally.
+
+## Re-enabling Payments (Future)
+
+To re-enable the payment flow:
+
+1. Uncomment code in:
+   - `/lib/stripe.ts`
+   - `/lib/email.ts`
+   - `/app/api/checkout/route.ts`
+   - `/app/api/stripe/webhook/route.ts`
+   - `/app/success/page.tsx`
+
+2. Update `/components/purchase-cta.tsx` to use checkout instead of external link
+
+3. Configure environment variables:
+   - `STRIPE_SECRET_KEY`
+   - `STRIPE_WEBHOOK_SECRET`
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `RESEND_API_KEY`
+
+4. Set up Supabase database with transactions table
+
+5. Configure Stripe webhook URL

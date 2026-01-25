@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { Loader2 } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tool, CheckoutRequest, CheckoutResponse, ErrorResponse } from "@/lib/types";
+import { Badge } from "@/components/ui/badge";
+import { Tool } from "@/lib/types";
 import { formatCurrencyCompact } from "@/lib/utils";
 
 interface PurchaseCTAProps {
@@ -12,48 +12,13 @@ interface PurchaseCTAProps {
 }
 
 export function PurchaseCTA({ tool }: PurchaseCTAProps) {
-  const [isLoading, setIsLoading] = useState(false);
   const priceInCents = tool.price * 100;
-
-  async function handleCheckout() {
-    setIsLoading(true);
-
-    try {
-      const body: CheckoutRequest = {
-        toolId: tool.id,
-        amount: priceInCents,
-      };
-
-      const response = await fetch("/api/checkout", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(body),
-      });
-
-      if (!response.ok) {
-        const errorData: ErrorResponse = await response.json();
-        throw new Error(errorData.message || "Failed to create checkout session");
-      }
-
-      const data: CheckoutResponse = await response.json();
-      window.location.href = data.url;
-    } catch (error) {
-      console.error("[PurchaseCTA] Checkout error:", error);
-      window.alert(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again."
-      );
-      setIsLoading(false);
-    }
-  }
+  const pricingLabel = tool.pricingType === "subscription" ? "/month" : "one-time";
 
   return (
     <Card className="mt-8">
       <CardHeader>
-        <CardTitle>Get Access to {tool.name}</CardTitle>
+        <CardTitle>Get {tool.name}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Pricing */}
@@ -61,24 +26,28 @@ export function PurchaseCTA({ tool }: PurchaseCTAProps) {
           <span className="text-2xl sm:text-3xl font-bold">
             {formatCurrencyCompact(priceInCents)}
           </span>
-          <span className="text-muted-foreground">one-time payment</span>
+          <span className="text-muted-foreground">{pricingLabel}</span>
+          {tool.pricingType === "one_time" && (
+            <Badge variant="secondary" className="ml-2">
+              Lifetime access
+            </Badge>
+          )}
         </div>
 
-        {/* CTA Button */}
+        {/* CTA Button - External Link */}
         <Button
           size="lg"
           className="w-full"
-          onClick={handleCheckout}
-          disabled={isLoading}
+          asChild
         >
-          {isLoading ? (
-            <>
-              <Loader2 className="size-4 animate-spin" />
-              Processing...
-            </>
-          ) : (
-            "Get Access"
-          )}
+          <a
+            href={tool.externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit Tool
+            <ExternalLink className="size-4 ml-2" />
+          </a>
         </Button>
 
         {/* What you get */}
@@ -92,18 +61,9 @@ export function PurchaseCTA({ tool }: PurchaseCTAProps) {
           </ul>
         </div>
 
-        {/* Cancer research note */}
-        <p className="text-xs text-muted-foreground text-center pt-2 border-t">
-          100% of profits support cancer research
-        </p>
-
-        {/* Already purchased notice */}
+        {/* Info note */}
         <p className="text-xs text-muted-foreground text-center">
-          Already purchased?{" "}
-          <a href="/signin" className="underline">
-            Sign in
-          </a>{" "}
-          to access your tools, or check your email for instructions.
+          You&apos;ll be redirected to the tool&apos;s website to complete your purchase.
         </p>
       </CardContent>
     </Card>

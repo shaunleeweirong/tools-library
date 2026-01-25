@@ -10,6 +10,8 @@ screenshots:
 technicalRequirements: Node.js 18+, 2GB RAM, FFmpeg
 repositoryUrl: https://github.com/example/file-converter
 price: 12
+pricingType: one_time
+externalUrl: https://file-converter.digitalee.io
 lastUpdated: 2026-01-04
 popular: false
 ---

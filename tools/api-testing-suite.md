@@ -10,6 +10,8 @@ screenshots:
 technicalRequirements: Node.js 18+, 1GB RAM
 repositoryUrl: https://github.com/example/api-testing-suite
 price: 49
+pricingType: one_time
+externalUrl: https://api-testing.digitalee.io
 lastUpdated: 2026-01-09
 popular: false
 ---
