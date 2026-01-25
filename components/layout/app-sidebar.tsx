@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Grid3X3 } from "lucide-react";
+import { Home, Grid3X3, Building2 } from "lucide-react";
 // DISABLED: Kept for future use
 // import { ShoppingBag, ArrowRight } from "lucide-react";
 
@@ -32,6 +32,11 @@ const navItems = [
     title: "Browse Tools",
     url: "/browse",
     icon: Grid3X3,
+  },
+  {
+    title: "About",
+    url: "/about",
+    icon: Building2,
   },
   // DISABLED: Kept for future use
   // {
